@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 1. A ticket would cover new identities or exceed its limit"
+          },
+          "properties": {
+            "decision": "block",
+            "reference": "ad2db801f133e8e79ed6c88fd711cefa2f43541949028260f9d2f7347fe3ef72",
+            "risk": 60
+          },
+          "ruleId": "R1"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "waiver-scope",
+          "rules": [
+            {
+              "id": "R1",
+              "shortDescription": {
+                "text": "A ticket would cover new identities or exceed its limit"
+              }
+            },
+            {
+              "id": "R2",
+              "shortDescription": {
+                "text": "Terms, policy or control evidence changed"
+              }
+            },
+            {
+              "id": "R3",
+              "shortDescription": {
+                "text": "Resource ownership does not match the accountable team"
+              }
+            },
+            {
+              "id": "R4",
+              "shortDescription": {
+                "text": "The approved time window is closed"
+              }
+            },
+            {
+              "id": "R5",
+              "shortDescription": {
+                "text": "Inventory, identity or control evidence is incomplete or inconsistent"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

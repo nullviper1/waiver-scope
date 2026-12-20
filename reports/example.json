@@ -1,0 +1,90 @@
+{
+  "approved": "6f076ef3fbc5d1060b6bbf224a240608481de0601b3ce21e0350c43f53594488",
+  "decision": "block",
+  "effective": {
+    "gained": [
+      {
+        "control": "run-as",
+        "previous": [],
+        "remaining": [
+          "EX-17",
+          "EX-18"
+        ],
+        "resource": "payments|apps/v1|Deployment|settlement"
+      }
+    ],
+    "lost": [
+      {
+        "control": "run-as",
+        "previous": [
+          "EX-17",
+          "EX-18"
+        ],
+        "remaining": [],
+        "resource": "payments|apps/v1|Deployment|ledger"
+      }
+    ],
+    "overlapping": [
+      {
+        "control": "run-as",
+        "previous": [],
+        "remaining": [
+          "EX-17",
+          "EX-18"
+        ],
+        "resource": "payments|apps/v1|Deployment|settlement"
+      }
+    ],
+    "retained_by_other": []
+  },
+  "evaluated_at": 1800000000,
+  "exceptions": [
+    {
+      "added": [
+        "payments|apps/v1|Deployment|settlement"
+      ],
+      "members": 1,
+      "removed": [
+        "payments|apps/v1|Deployment|ledger"
+      ],
+      "retired": false,
+      "rules": [
+        "R1"
+      ],
+      "ticket": "EX-17"
+    },
+    {
+      "added": [
+        "payments|apps/v1|Deployment|settlement"
+      ],
+      "members": 1,
+      "removed": [
+        "payments|apps/v1|Deployment|ledger"
+      ],
+      "retired": false,
+      "rules": [
+        "R1"
+      ],
+      "ticket": "EX-18"
+    }
+  ],
+  "first_expiry": 1800003600,
+  "historical_replay": true,
+  "reasons": {
+    "ticket/EX-17": [
+      "R1"
+    ],
+    "ticket/EX-18": [
+      "R1"
+    ]
+  },
+  "reference": "ad2db801f133e8e79ed6c88fd711cefa2f43541949028260f9d2f7347fe3ef72",
+  "risk": 60,
+  "rules": [
+    "R1"
+  ],
+  "schema_version": "1",
+  "weights": {
+    "R1": 60
+  }
+}

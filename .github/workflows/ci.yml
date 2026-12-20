@@ -1,0 +1,66 @@
+name: verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install --require-hashes -r requirements-dev.txt
+      - run: python -m pip install --no-deps --no-build-isolation .
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy --strict
+      - run: bandit -q -r waivers scripts
+      - run: python -m pytest --cov=waivers --cov-fail-under=80 -q
+      - run: python -m scripts.verify
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --require-hashes -r requirements-dev.txt
+      - run: docker build -t waiver-oracle:1 oracle
+      - run: python -m scripts.reference
+      - if: github.event_name == 'workflow_dispatch'
+        run: |
+          python scripts/evaluate.py /tmp/releases --fetch --out /tmp/observed.json
+          python -m scripts.reference /tmp/observed.json
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: waivers-check-ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --require-hashes -r requirements-dev.txt
+      - run: docker compose build
+      - run: docker compose run --rm -T --no-deps api waiver-scope init /state/app.db
+      - run: docker compose up -d --no-build --wait --wait-timeout 120
+      - run: python -m scripts.smoke
+      - run: docker run --rm --read-only --network none --cap-drop ALL --tmpfs /tmp:size=32m waiver-scope:1.0.0 waiver-scope demo
+      - if: always()
+        run: docker compose down -v

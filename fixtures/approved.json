@@ -1,0 +1,63 @@
+{
+  "build": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "captured": 1800000000,
+  "cluster": "staff",
+  "complete": true,
+  "policies": {
+    "run-as": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "resources": [
+    {
+      "apiVersion": "apps/v1",
+      "evidence": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "kind": "Deployment",
+      "labels": {
+        "lane": "blue",
+        "team": "cash"
+      },
+      "name": "ledger",
+      "namespace": "payments",
+      "owner": "cash"
+    }
+  ],
+  "schema_version": "1",
+  "tickets": [
+    {
+      "apiVersion": "apps/v1",
+      "control": "run-as",
+      "expires": 1800003600,
+      "issued": 1799999940,
+      "justification": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "kind": "Deployment",
+      "max_members": 3,
+      "namespace": "payments",
+      "owner": "cash",
+      "policy": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "selector": {
+        "matchLabels": {
+          "team": "cash"
+        }
+      },
+      "ticket": "EX-17"
+    },
+    {
+      "apiVersion": "apps/v1",
+      "control": "run-as",
+      "expires": 1800003600,
+      "issued": 1799999940,
+      "justification": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "kind": "Deployment",
+      "max_members": 3,
+      "namespace": "payments",
+      "owner": "cash",
+      "policy": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "selector": {
+        "matchLabels": {
+          "lane": "blue"
+        }
+      },
+      "ticket": "EX-18"
+    }
+  ],
+  "version": 1
+}

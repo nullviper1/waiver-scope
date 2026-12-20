@@ -1,0 +1,475 @@
+{
+  "checked_at": "2026-12-20T09:33:42.316984+00:00",
+  "releases": [
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.0.0",
+      "commit": "f5119c06686399134b3f296d44445bcdbc778d42",
+      "file": "argo-cd-v2.0.0.yaml",
+      "bytes": 134757,
+      "sha256": "0724f6f95a66c8e40412a49192e5daf15720845a8696866a818165b3493b30dd",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.1.0",
+      "commit": "d0b2d55e3fb7fe8b17385d6687886de41651f31b",
+      "file": "argo-cd-v2.1.0.yaml",
+      "bytes": 164995,
+      "sha256": "7c67af22f51ae7a91a60a3ba111902f3ba93b1544ef09f50cd1ebc9f19c42db2",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.2.0",
+      "commit": "6da92a8e8103ce4145bb0fe2b7e952be79c9ff0a",
+      "file": "argo-cd-v2.2.0.yaml",
+      "bytes": 168095,
+      "sha256": "c362f60a3d5b3c6cc5a63f52114bc805916fcd96ee83bd309405e58040b2ec02",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.3.0",
+      "commit": "fe427802293b090f43f91f5839393174df6c3b3a",
+      "file": "argo-cd-v2.3.0.yaml",
+      "bytes": 537035,
+      "sha256": "8093e2f2428eb6aa92d87c1ab19962ebfbc04d4837c90157c5e1cf0d7d95b1b2",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.4.0",
+      "commit": "91aefabc5b213a258ddcfe04b8e69bb4a2dd2566",
+      "file": "argo-cd-v2.4.0.yaml",
+      "bytes": 528435,
+      "sha256": "7cca06ed0ba223a89cf44b354f9e3944aef63e81a651bf246862de086af08cd6",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.5.0",
+      "commit": "b895da457791d56f01522796a8c3cd0f583d5d91",
+      "file": "argo-cd-v2.5.0.yaml",
+      "bytes": 545393,
+      "sha256": "af1d290a5ecd5c46d60d3fda19c32f06e6966960dd98dfe3ba95304bac4c7b51",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.6.0",
+      "commit": "acc554f3d99010e0353b498a595844b30090556f",
+      "file": "argo-cd-v2.6.0.yaml",
+      "bytes": 898979,
+      "sha256": "9b2e15d7c16c8b2d75d2a38c1a658c17175729ca7ded032fb7c3119d554d23b4",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.7.0",
+      "commit": "c592219140e5f48b6849f3f9a8f7aed6047d54fa",
+      "file": "argo-cd-v2.7.0.yaml",
+      "bytes": 969764,
+      "sha256": "23aaeda9397cb2aabaa87831261662e4c94222940cc2647cea84f159136bc054",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.8.0",
+      "commit": "804d4b8ca6bc4c2cf02c5c971aa923ec5b8623f0",
+      "file": "argo-cd-v2.8.0.yaml",
+      "bytes": 1100444,
+      "sha256": "d2ae63a1b43fcd245404d6796a7d386545f858e00a9aa89785081903e795eb15",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.9.0",
+      "commit": "9cf0c69bbe70393db40e5755e34715f30179ee09",
+      "file": "argo-cd-v2.9.0.yaml",
+      "bytes": 1217616,
+      "sha256": "70d44e68dcc2c78074a82d18ae15476bb2c493270eb36eba8d82ca3b7d06dc7e",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.10.0",
+      "commit": "2175939ed6156ddd743e60f427f7f48118c971bf",
+      "file": "argo-cd-v2.10.0.yaml",
+      "bytes": 1237383,
+      "sha256": "c087fc83b8ea20a7990944d67d2190178d5ed4254b45429d75309bc098af5e16",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.11.0",
+      "commit": "d3f33c00197e7f1d16f2a73ce1aeced464b07175",
+      "file": "argo-cd-v2.11.0.yaml",
+      "bytes": 1249693,
+      "sha256": "930daaa3abac605c94e00dad1aefe3a813f75d244b2454bff15cb22e5229f289",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.12.0",
+      "commit": "ec30a48bce7a60046836e481cd2160e28c59231d",
+      "file": "argo-cd-v2.12.0.yaml",
+      "bytes": 1253435,
+      "sha256": "9246f6725ada1399ec0550a0ceaf0bccaf872ed151616025786cc0f9edf6c89c",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.13.0",
+      "commit": "347f221adba5599ef4d5f12ee572b2c17d01db4d",
+      "file": "argo-cd-v2.13.0.yaml",
+      "bytes": 1335331,
+      "sha256": "0b4413c56c6598b2ffda8fa018445cc73d24875fa0ed6c10e662de97b0fcfb2e",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v2.14.0",
+      "commit": "4745e08d4fbd9b115e208880eac9a63119a8821c",
+      "file": "argo-cd-v2.14.0.yaml",
+      "bytes": 1424705,
+      "sha256": "8edc23f9c44ec913c8497d6849c4c5864807342ab56f21c0dc5cc91220c00c0f",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v3.0.0",
+      "commit": "e98f483bfd5781df2592fef1aeed1148f150d9c9",
+      "file": "argo-cd-v3.0.0.yaml",
+      "bytes": 1452694,
+      "sha256": "098c8c60bd99c16b297c612609cff8151b9c1672afab8aab48818226309bd22e",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v3.1.0",
+      "commit": "03c4ad854c1e6d922a121cd40f505d9bc6e402da",
+      "file": "argo-cd-v3.1.0.yaml",
+      "bytes": 1458934,
+      "sha256": "3d4973d5c4a0cf3d8395450e0f27aa41e24333cef56a1117b6e66d3396ff1b66",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v3.2.0",
+      "commit": "66b2f302d91a42cc151808da0eec0846bbe1062c",
+      "file": "argo-cd-v3.2.0.yaml",
+      "bytes": 1468848,
+      "sha256": "51299a0ff760849a4b92bb6c0044875bc17f0725c0a475203cd555457b2e38a4",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v3.3.0",
+      "commit": "fd6b7d5b3cba5e7aa7ad400b0fb905a81018a77b",
+      "file": "argo-cd-v3.3.0.yaml",
+      "bytes": 1883461,
+      "sha256": "a6120f20bb0b8d458fa1753fefe7dd2c36eadfd8e09bbdf81ca61849ef6a2f6f",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v3.4.0",
+      "commit": "f082e49f6cea81ac91b620216cbe90311cafa2d4",
+      "file": "argo-cd-v3.4.0.yaml",
+      "bytes": 1890674,
+      "sha256": "cd6c569601d054ded89e06a5ed2a374e312b52acc5f3288181045e98b03f3b2a",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v3.5.0",
+      "commit": "e95e1be88a2da6c06bff5c2fe1791e4d233ed810",
+      "file": "argo-cd-v3.5.0.yaml",
+      "bytes": 1917766,
+      "sha256": "a32bf36a437071a1f563ebf9e81c8a39fba9057c17db7d5d041afb7b6e3f4afe",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "tag": "v3.6.0",
+      "commit": "f55566445ee3a2a4f3339bf10df0f6bc1ecf7f23",
+      "file": "argo-cd-v3.6.0.yaml",
+      "bytes": 2115275,
+      "sha256": "c1d7ec243fa63ce675d71e564775ae42bf11608d35436d5c5951365b6c86fa6a",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.0.0",
+      "commit": "912d3ac0097a5fc24932ceee532aa18bcc79944d",
+      "file": "argo-rollouts-v1.0.0.yaml",
+      "bytes": 715640,
+      "sha256": "1b5816b8d6c4020587f8a90a85145cda43b593abc6e4b205bf1936bb5346c526",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.1.0",
+      "commit": "ff3471a2fc3ccb90dbb1f370d7e399ff3064043a",
+      "file": "argo-rollouts-v1.1.0.yaml",
+      "bytes": 729619,
+      "sha256": "c5ea2618651fd7c1bfb1f2ce5731281da80528b43d059c9bc102fde2a041a5dd",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.2.0",
+      "commit": "08cf10e554fe99c24c8a37ad07fadd9318e4c8a1",
+      "file": "argo-rollouts-v1.2.0.yaml",
+      "bytes": 815682,
+      "sha256": "62ae98a1f41cc18b454e88cc20ceb7b76257434dae2d5fea7f722c0e7e3c0ae1",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.3.0",
+      "commit": "93ed7a497b021051bf6845da90907d67c231e703",
+      "file": "argo-rollouts-v1.3.0.yaml",
+      "bytes": 821458,
+      "sha256": "d474b315cf8a3c3368fb79d644cdf7ede6341af513a4627d74d00362fef2c888",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.4.0",
+      "commit": "e40c9fe8a2f7fee9d8ee1c56b4c6c7b983fce135",
+      "file": "argo-rollouts-v1.4.0.yaml",
+      "bytes": 823727,
+      "sha256": "9e9f815a269aeb511a4950c53dde136ff82716b25ebd8271d51ca0dbbf0c791d",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.5.0",
+      "commit": "5b61b73e6745eb285a8e25432a2ddb8175149da8",
+      "file": "argo-rollouts-v1.5.0.yaml",
+      "bytes": 837153,
+      "sha256": "93ff9f1185ef0fa5cd379f0c636c024be52b2e53867474db9ac20ce80615842d",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.6.0",
+      "commit": "7eae71ed89f1a3769864435bddebe3ca05384df3",
+      "file": "argo-rollouts-v1.6.0.yaml",
+      "bytes": 857295,
+      "sha256": "fa2d5096e921c2d9fa03bb2e1be7e251df35b4a3bd604a271f433618c93c5847",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.7.0",
+      "commit": "693799656bbf22017dceb8a17d5d2ec1ef42ae8b",
+      "file": "argo-rollouts-v1.7.0.yaml",
+      "bytes": 929532,
+      "sha256": "3a37c43276d26cb15907b329d10297526981b6bf257ebee8dbc4eda50439b6a5",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.8.0",
+      "commit": "9c5d75d84a998bc0515caa64085bf8c23f2a41b7",
+      "file": "argo-rollouts-v1.8.0.yaml",
+      "bytes": 934965,
+      "sha256": "bb5398c2f7a5a9cfa5fe221ebef74bd248dd13aafdaf0fd215e6d93cd917bb5b",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.9.0",
+      "commit": "838d4e792be666ec11bd0c80331e0c5511b5010e",
+      "file": "argo-rollouts-v1.9.0.yaml",
+      "bytes": 1060081,
+      "sha256": "a443a661d1a0d7e7ddd56a9f06fd49ea6fc0e69899698c740f2103f425ceee80",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.10.0",
+      "commit": "d90700ae8d71d141561f0c546e19f999bb335cbd",
+      "file": "argo-rollouts-v1.10.0.yaml",
+      "bytes": 3048423,
+      "sha256": "be25242c55bab7650e0b845da11dbce811f7427deae367e224435e0d766ebe5a",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "argoproj/argo-rollouts",
+      "tag": "v1.11.0",
+      "commit": "4087e5cf7861c002e65dbb9052658a0f9fde46a7",
+      "file": "argo-rollouts-v1.11.0.yaml",
+      "bytes": 3060203,
+      "sha256": "8dd9d8fca34c6fd4640aef7653af606c6a949e2c0a13d3469eff1faa0958c3a8",
+      "license": "Apache-2.0",
+      "split": "earlier"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.7.0",
+      "commit": "84f24095d6a057a969bae3b6f40762d2a0dbb8b4",
+      "file": "kube-prometheus-v0.7.0.tgz",
+      "bytes": 294120,
+      "sha256": "e7398fa4cdd3dab2e8ec2349de612d01552ece34654c491ca20339f4a5f185a2",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.8.0",
+      "commit": "d2f8152a8bdca66492c106830b1fb4072421445e",
+      "file": "kube-prometheus-v0.8.0.tgz",
+      "bytes": 315633,
+      "sha256": "75beb412df61ee9f1bfa6dee2fbb321a1c97e0900332eba0963d03f0870d3468",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.9.0",
+      "commit": "864ca1e773197d862d67a57d6e9fd83237e29d0b",
+      "file": "kube-prometheus-v0.9.0.tgz",
+      "bytes": 331407,
+      "sha256": "abd4c1c8b6efb9c83959082a6d2d7b79d2a22c1b4d970db4352cc2f4568cd3bd",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.10.0",
+      "commit": "42ea595d60265b803ad460a971a7186488f6be7e",
+      "file": "kube-prometheus-v0.10.0.tgz",
+      "bytes": 433382,
+      "sha256": "235a9373df098fc086abb3347ef92d486626183dce7f87930ce519269cf58fc6",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.11.0",
+      "commit": "4af90319f557da9b38db4e37d710d6d997ff4744",
+      "file": "kube-prometheus-v0.11.0.tgz",
+      "bytes": 475966,
+      "sha256": "e10439b66b5bd3b8859bf0db22a269ab4e4a806b7b01cacd435ac3ec52f00169",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.12.0",
+      "commit": "0198f98f682f1d7e40b1dd5615437a916107f1aa",
+      "file": "kube-prometheus-v0.12.0.tgz",
+      "bytes": 504038,
+      "sha256": "2882c09e3f628bcbb9f4fd0c54fa98af5ba33c26847347d0d2949337ed9b2625",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.13.0",
+      "commit": "2648d6fc4e5fb1f98c2914aa2be902476e68cc7a",
+      "file": "kube-prometheus-v0.13.0.tgz",
+      "bytes": 535689,
+      "sha256": "5e8479af633c18f82772e1b1f3ba562c41be7a5bc5b6369866a1386b5ba2b88c",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.14.0",
+      "commit": "e02554298cb62b5533f3407c8eacc664e80bc74b",
+      "file": "kube-prometheus-v0.14.0.tgz",
+      "bytes": 643573,
+      "sha256": "771726b48a3082e3efdcf2ff2aebf100ebcbb090a603d6165eeee521d002ce3b",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.15.0",
+      "commit": "68444c6b63b032a8761da09182ef63d89cc65cd5",
+      "file": "kube-prometheus-v0.15.0.tgz",
+      "bytes": 653097,
+      "sha256": "005dd60ab75c1df034f6b9612a014fe6f10957ab059203791703b6208ca303fd",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.16.0",
+      "commit": "7cf9c66d984c5f332e9ee22d03a7b09949dc8b20",
+      "file": "kube-prometheus-v0.16.0.tgz",
+      "bytes": 660440,
+      "sha256": "a54a0645e995dc1fbd4f27ec0bb0b674b0feac2c40742896097626618181426d",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.17.0",
+      "commit": "d6d094d115093d81d3355bc970a93e4357d6ef05",
+      "file": "kube-prometheus-v0.17.0.tgz",
+      "bytes": 698056,
+      "sha256": "a64f396535b01e403a61447c8a996f22f7b25bcb413b6bea93fa73d9b386692c",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.18.0",
+      "commit": "4775d44d1aacfab7effa08293357521a3c603b87",
+      "file": "kube-prometheus-v0.18.0.tgz",
+      "bytes": 702248,
+      "sha256": "8405d71056e351d2c1bcaa6b4cdce209f7f9864c8d061f9a4dd32db28f96412e",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    },
+    {
+      "project": "prometheus-operator/kube-prometheus",
+      "tag": "v0.19.0",
+      "commit": "799f3d73b5adf5758c3119c9201d9f417accb6d0",
+      "file": "kube-prometheus-v0.19.0.tgz",
+      "bytes": 731173,
+      "sha256": "b9663ca8db5c9197e6c40b3a949d1e2888b9d57bac11e663c24ad2d4783c7e85",
+      "license": "Apache-2.0",
+      "split": "holdout"
+    }
+  ]
+}
