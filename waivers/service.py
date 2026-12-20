@@ -119,7 +119,8 @@ def open_db(path: Path, *, readonly: bool = False) -> sqlite3.Connection:
 def provision(path: Path, backup: Path | None = None) -> str:
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     path.touch(mode=0o600, exist_ok=False)
-    generation = token()
+    # Generation is a public installation identifier also used as a CLI positional.
+    generation = "g" + token()[1:]
     with closing(open_db(path)) as db:
         if backup is None:
             db.executescript(BASE + SCHEMA)

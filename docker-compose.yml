@@ -1,7 +1,7 @@
 services:
   api:
     build: .
-    image: waiver-scope:1.0.0
+    image: waiver-scope:1.0.1
     init: true
     ports:
       - "127.0.0.1:${APP_PORT:-8791}:8791"

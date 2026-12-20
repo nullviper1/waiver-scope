@@ -113,7 +113,7 @@ The five rules block independently. Risk is the sum of distinct triggered weight
 | Expansions confirmed by Kubernetes apimachinery | 806 |
 | Missed by count growth alone | 29 |
 | Membership disagreements | 0 |
-| Median / p95 comparison time | 25.2 / 56.8 µs |
+| Median / p95 comparison time | 22.9 / 49.6 µs |
 
 Measured locally on CPython 3.12.16. Precision, recall and F1 were each 1.0 for **scope expansion on this replay**. The observed false-positive rate was 0/11,963. These are generated contracts on real manifests, with a separate kube-prometheus holdout. No timing claim covers HTTP or deployment. [Method, baselines and limitations](docs/benchmark.md) · [Raw metrics](reports/benchmark.json) · [Source hashes](fixtures/sources.json).
 

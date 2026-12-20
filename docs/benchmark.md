@@ -14,6 +14,8 @@ Partition by namespace, API version and kind. Within each prior partition take e
 
 ## Results
 
+The current comparison uses Kubernetes apimachinery v0.38.0. We also ran the same source projection against [v0.34.1](../reports/benchmark-v0.34.1.json). All membership results and classification counts matched. The older run recorded a median of 25.2 µs and a p95 of 56.8 µs. Timing differences between local runs do not imply an optimization.
+
 | Method | TP | FP | FN | TN | Precision | Recall | F1 | FPR |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Exact identities | 806 | 0 | 0 | 11,963 | 1 | 1 | 1 | 0 |
@@ -22,7 +24,7 @@ Partition by namespace, API version and kind. Within each prior partition take e
 
 Of the 29 misses, 27 kept the same member count. All 29 occurred in the 6,710 held-out checks. Of those, 612 had additions. Full identity comparisons had zero mismatches on both groups. The reference uses the same projected labels. A shared error in projection, identity choice or completeness would escape this test. No client workload, delivery savings or live incident rate is inferred.
 
-The timed section runs `waivers.engine.compare` once per eligible case, excluding parsing, indexing, reference computation, HTTP, signatures and disk. Windows, CPython 3.12.16, median 25.2 µs, nearest-rank p95 56.8 µs overall and 61.1 µs on the holdout. No warmup was discarded. Timing varies by machine. See [machine-readable results](../reports/benchmark.json). The 20 synthetic controls in [benchmark_data.json](../fixtures/benchmark_data.json) exercise ownership, approval evidence, malformed records and time separately from this benchmark.
+The timed section runs `waivers.engine.compare` once per eligible case, excluding parsing, indexing, reference computation, HTTP, signatures and disk. Windows, CPython 3.12.16, median 22.9 µs, nearest-rank p95 49.6 µs overall and 56.6 µs on the holdout. No warmup was discarded. Timing varies by machine. See [machine-readable results](../reports/benchmark.json). The 20 synthetic controls in [benchmark_data.json](../fixtures/benchmark_data.json) exercise ownership, approval evidence, malformed records and time separately from this benchmark.
 
 ## Reproduce
 

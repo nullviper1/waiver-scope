@@ -65,6 +65,9 @@ def main() -> None:
             "-m",
             "waivers.cli",
             "gate",
+            "--port",
+            str(port),
+            "--",
             tenant,
             "support",
             "operator",
@@ -74,12 +77,13 @@ def main() -> None:
             example["build"],
             ref,
             str(Path(tmp) / "operator"),
-            "--port",
-            str(port),
         ]
         outcome = subprocess.run(gate, timeout=30, capture_output=True, check=False)  # nosec B603
-        check(outcome.returncode == 0)
-        gate[10] = "f" * 64
+        if outcome.returncode:
+            raise RuntimeError(
+                f"gate exited {outcome.returncode}: {outcome.stderr.decode(errors='replace')[:350]}"
+            )
+        gate[13] = "f" * 64
         outcome = subprocess.run(gate, timeout=30, capture_output=True, check=False)  # nosec B603
         check(outcome.returncode == 2)
         example["resources"][0]["name"] = "settlement"

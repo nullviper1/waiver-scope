@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "waiver-scope"
-version = "1.0.0"
+version = "1.0.1"
 description = "Track effective Kubernetes exception scope across reviews, deployments and rollbacks"
 license = "MIT"
 readme = "README.md"

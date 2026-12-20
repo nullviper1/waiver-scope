@@ -309,3 +309,38 @@ def test_client_checks_generation(session: Session, monkeypatch: pytest.MonkeyPa
     assert service.client(8791, who, key, session.store.generation, "audit", {})["decision"] == "ok"
     with pytest.raises(ValueError, match="port"):
         service.client(0, who, key, session.store.generation, "audit", {})
+
+
+def test_cli_safe_generation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(service, "token", lambda: "-" + "a" * 42)
+    assert provision(tmp_path / "fresh.db") == "g" + "a" * 42
+
+
+def test_cli_legacy_dash_generation(monkeypatch: pytest.MonkeyPatch) -> None:
+    legacy = "-" + "z" * 42
+
+    def command(args: Any) -> None:
+        assert args.generation == legacy and args.port == 18791
+
+    monkeypatch.setattr(cli, "execute", command)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "waiver-scope",
+            "gate",
+            "--port",
+            "18791",
+            "--",
+            "shop",
+            "prod",
+            "deploy",
+            legacy,
+            "pin",
+            "head",
+            "build",
+            "inventory",
+            "key",
+        ],
+    )
+    cli.main()

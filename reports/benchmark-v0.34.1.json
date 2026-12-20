@@ -1,0 +1,129 @@
+{
+  "all": {
+    "any_bucket_change": {
+      "f1": 0.197743,
+      "fn": 0,
+      "fp": 6540,
+      "fpr": 0.546686,
+      "precision": 0.10972,
+      "recall": 1.0,
+      "tn": 5423,
+      "tp": 806
+    },
+    "count_growth": {
+      "f1": 0.98168,
+      "fn": 29,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.96402,
+      "tn": 11963,
+      "tp": 777
+    },
+    "decisions": 12769,
+    "distinct_pair_and_member_transitions": 4512,
+    "median_us": 25.2,
+    "membership_errors": 0,
+    "p95_us": 56.8,
+    "same_count_growth": 27,
+    "waiver_scope": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 11963,
+      "tp": 806
+    }
+  },
+  "counts": {
+    "documents": 2398,
+    "excluded_kind": 620,
+    "no_prior_match": 2187,
+    "observations": 1778,
+    "release_pairs": 44,
+    "releases": 47
+  },
+  "earlier": {
+    "any_bucket_change": {
+      "f1": 0.408421,
+      "fn": 0,
+      "fp": 562,
+      "fpr": 0.095823,
+      "precision": 0.256614,
+      "recall": 1.0,
+      "tn": 5303,
+      "tp": 194
+    },
+    "count_growth": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 5865,
+      "tp": 194
+    },
+    "decisions": 6059,
+    "distinct_pair_and_member_transitions": 1971,
+    "median_us": 26.0,
+    "membership_errors": 0,
+    "p95_us": 46.4,
+    "same_count_growth": 0,
+    "waiver_scope": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 5865,
+      "tp": 194
+    }
+  },
+  "holdout": {
+    "any_bucket_change": {
+      "f1": 0.169953,
+      "fn": 0,
+      "fp": 5978,
+      "fpr": 0.980321,
+      "precision": 0.092868,
+      "recall": 1.0,
+      "tn": 120,
+      "tp": 612
+    },
+    "count_growth": {
+      "f1": 0.975732,
+      "fn": 29,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.952614,
+      "tn": 6098,
+      "tp": 583
+    },
+    "decisions": 6710,
+    "distinct_pair_and_member_transitions": 2541,
+    "median_us": 24.5,
+    "membership_errors": 0,
+    "p95_us": 61.1,
+    "same_count_growth": 27,
+    "waiver_scope": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 6098,
+      "tp": 612
+    }
+  },
+  "host": "Windows",
+  "oracle": "k8s.io/apimachinery v0.34.1",
+  "python": "3.12.16",
+  "schema_version": "1",
+  "sources_sha256": "73d7b2d92f480e6e803ddd930fd8cc2a64f9da9cd4842877207b1efea89df489"
+}

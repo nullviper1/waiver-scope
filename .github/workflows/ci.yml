@@ -61,6 +61,6 @@ jobs:
       - run: docker compose run --rm -T --no-deps api waiver-scope init /state/app.db
       - run: docker compose up -d --no-build --wait --wait-timeout 120
       - run: python -m scripts.smoke
-      - run: docker run --rm --read-only --network none --cap-drop ALL --tmpfs /tmp:size=32m waiver-scope:1.0.0 waiver-scope demo
+      - run: docker run --rm --read-only --network none --cap-drop ALL --tmpfs /tmp:size=32m waiver-scope:1.0.1 waiver-scope demo
       - if: always()
         run: docker compose down -v

@@ -162,7 +162,7 @@ def main() -> None:
         "schema_version": "1",
         "python": platform.python_version(),
         "host": platform.system(),
-        "oracle": "k8s.io/apimachinery v0.34.1",
+        "oracle": "k8s.io/apimachinery v0.38.0",
         "counts": dict(counts),
         "sources_sha256": sha(Path("fixtures/sources.json").read_bytes()),
         "all": summary(rows),
