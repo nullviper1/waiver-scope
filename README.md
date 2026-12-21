@@ -134,4 +134,8 @@ Measured locally on CPython 3.12.16. Precision, recall and F1 were each 1.0 for 
 | Approval withdrawn after signoff | Online confirmation rechecks authority and time | A completed external deployment cannot be recalled |
 | Backup resurrects trust | Restore rotates generation and signing key and disables old grants | Independent backups and trust distribution |
 
-This is a self-hosted release control for a bounded namespaced inventory. It does not translate arbitrary Kyverno policies, watch a cluster, mutate deployments, provide high availability or prove compliance. Start in review-only mode and compare with a platform owner's own decisions. [Snapshot contract](docs/snapshot-v1.schema.json) · [Operations](docs/operations.md) · [Maintenance](docs/maintenance.md) · [Change history](CHANGELOG.md) · [MIT](LICENSE).
+This is a self-hosted release control for a bounded namespaced inventory. It does not translate arbitrary Kyverno policies, watch a cluster, mutate deployments, provide high availability or prove compliance. Start in review-only mode and compare with a platform owner's own decisions. [Snapshot contract](docs/snapshot-v1.schema.json) · [Operations](docs/operations.md) · [Maintenance](docs/maintenance.md) · [Change history](CHANGELOG.md) · [PolyForm Noncommercial](LICENSE).
+
+## Commercial use
+
+The code is free for personal, research, educational and other noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). Using it inside a company, a paid product or a paid service needs a commercial licence: message [@nullviperad](https://x.com/nullviperad) on X. Earlier releases stay under MIT.
