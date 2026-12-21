@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from dataclasses import dataclass
 from typing import Any
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -63,19 +64,45 @@ def active(db: sqlite3.Connection, scope: tuple[str, str], *actors: str) -> bool
     )
 
 
-def dispatch(
+@dataclass(frozen=True)
+class Context:
+    """State read once per operation, inside the caller's transaction."""
+
+    db: sqlite3.Connection
+    scope: tuple[str, str]
+    actor: str
+    now: int
+    key: Ed25519PrivateKey
+    generation: str
+    inventory: sqlite3.Row | None
+    head: sqlite3.Row | None
+
+    @property
+    def previous(self) -> str | None:
+        return self.head["reference"] if self.head else None
+
+    @property
+    def catalog(self) -> str | None:
+        return self.inventory["reference"] if self.inventory else None
+
+
+@dataclass(frozen=True)
+class Target:
+    """The proposal an operation refers to, plus what the caller pinned."""
+
+    proposal: str
+    final: Finalize | None = None
+    receipt: Response | None = None
+
+
+def load(
     db: sqlite3.Connection,
     user: sqlite3.Row,
-    op: str,
-    data: Response,
     now: int,
     key: Ed25519PrivateKey,
     generation: str,
-) -> Response:
+) -> Context:
     scope = (user["tenant"], user["audience"])
-    actor = user["actor"]
-    if op not in {"status", "review"} and PERMISSIONS.get(op) != user["role"]:
-        return {"decision": "refused"}
     inventory = db.execute(
         "SELECT * FROM inventory WHERE tenant=? AND audience=?", scope
     ).fetchone()
@@ -84,90 +111,197 @@ def dispatch(
         WHERE h.tenant=? AND h.audience=?""",
         scope,
     ).fetchone()
-    previous = head["reference"] if head else None
-    catalog = inventory["reference"] if inventory else None
-    current = Snapshot.model_validate_json(inventory["snapshot"]) if inventory else None
-    if op == "status":
-        Model.model_validate(data)
-        return {
-            "decision": "status",
-            "reference": catalog or "",
-            "previous": previous,
-            "version": current.version if current else 0,
-            "rollback_target": head["previous"] if head else None,
-        }
-    if op == "register":
-        submitted = Snapshot.model_validate(data)
-        ref = submitted.fingerprint()
-        if submitted.cluster != scope[1] or not fresh(submitted, now):
-            return stop("invalid_scope_or_age", ref)
-        if ref == catalog:
-            return {"decision": "duplicate", "reference": ref}
-        if current and (
-            submitted.version <= current.version or submitted.captured < current.captured
-        ):
-            return stop("stale_register", ref)
-        db.execute(
-            "INSERT OR REPLACE INTO inventory VALUES(?,?,?,?,?)",
-            (*scope, ref, actor, canonical(submitted.model_dump())),
-        )
-        return {"decision": "registered", "reference": ref}
-    if op == "withdraw":
-        target = Review.model_validate(data).proposal
-        if not db.execute(
-            "UPDATE proposals SET withdrawn=1 WHERE tenant=? AND audience=? AND id=? AND withdrawn=0",
-            (*scope, target),
-        ).rowcount:
-            return stop("inactive_proposal", target)
-        return {"decision": "withdrawn", "reference": target}
-    if current is None or not fresh(current, now) or not active(db, scope, inventory["collector"]):
-        return stop("fresh_inventory_required")
-    if op == "propose":
-        if Pointer.model_validate(data).reference != catalog:
-            return stop("inventory_changed")
-        report = assess(current, current, now)
-        if report["decision"] != "allow":
-            return report
-        proposal = sha(canonical([generation, *scope, catalog, inventory["collector"], actor]))
-        if not db.execute(
-            "INSERT OR IGNORE INTO proposals VALUES(?,?,?,?,?,?,NULL,0)",
-            (proposal, *scope, inventory["snapshot"], inventory["collector"], actor),
-        ).rowcount:
-            return stop("already_proposed", proposal)
-        return {"decision": "proposed", "reference": proposal, "report": report}
-    final = None
-    receipt = None
+    return Context(db, scope, user["actor"], now, key, generation, inventory, head)
+
+
+def status(ctx: Context, current: Snapshot | None, data: Response) -> Response:
+    Model.model_validate(data)
+    return {
+        "decision": "status",
+        "reference": ctx.catalog or "",
+        "previous": ctx.previous,
+        "version": current.version if current else 0,
+        "rollback_target": ctx.head["previous"] if ctx.head else None,
+    }
+
+
+def register(ctx: Context, current: Snapshot | None, data: Response) -> Response:
+    submitted = Snapshot.model_validate(data)
+    ref = submitted.fingerprint()
+    if submitted.cluster != ctx.scope[1] or not fresh(submitted, ctx.now):
+        return stop("invalid_scope_or_age", ref)
+    if ref == ctx.catalog:
+        return {"decision": "duplicate", "reference": ref}
+    if current and (submitted.version <= current.version or submitted.captured < current.captured):
+        return stop("stale_register", ref)
+    ctx.db.execute(
+        "INSERT OR REPLACE INTO inventory VALUES(?,?,?,?,?)",
+        (*ctx.scope, ref, ctx.actor, canonical(submitted.model_dump())),
+    )
+    return {"decision": "registered", "reference": ref}
+
+
+def withdraw(ctx: Context, data: Response) -> Response:
+    target = Review.model_validate(data).proposal
+    if not ctx.db.execute(
+        "UPDATE proposals SET withdrawn=1 WHERE tenant=? AND audience=? AND id=? AND withdrawn=0",
+        (*ctx.scope, target),
+    ).rowcount:
+        return stop("inactive_proposal", target)
+    return {"decision": "withdrawn", "reference": target}
+
+
+def propose(ctx: Context, current: Snapshot, data: Response) -> Response:
+    assert ctx.inventory is not None  # nosec B101
+    if Pointer.model_validate(data).reference != ctx.catalog:
+        return stop("inventory_changed")
+    report = assess(current, current, ctx.now)
+    if report["decision"] != "allow":
+        return report
+    collector = ctx.inventory["collector"]
+    proposal = sha(canonical([ctx.generation, *ctx.scope, ctx.catalog, collector, ctx.actor]))
+    if not ctx.db.execute(
+        "INSERT OR IGNORE INTO proposals VALUES(?,?,?,?,?,?,NULL,0)",
+        (proposal, *ctx.scope, ctx.inventory["snapshot"], collector, ctx.actor),
+    ).rowcount:
+        return stop("already_proposed", proposal)
+    return {"decision": "proposed", "reference": proposal, "report": report}
+
+
+def locate(ctx: Context, op: str, data: Response) -> Target | Response:
+    """Resolve the proposal named by the request, or the block that applies."""
     if op == "confirm":
         pointer = Pointer.model_validate(data)
-        if not head or pointer.reference != previous:
+        if not ctx.head or pointer.reference != ctx.previous:
             return stop("head_changed")
-        receipt = json.loads(head["receipt"])
+        receipt = json.loads(ctx.head["receipt"])
         body = receipt["body"]
         if (
-            body["inventory"] != catalog
-            or now >= body["until"]
-            or body["operator"] != actor
-            or body["generation"] != generation
+            body["inventory"] != ctx.catalog
+            or ctx.now >= body["until"]
+            or body["operator"] != ctx.actor
+            or body["generation"] != ctx.generation
         ):
             return stop("reconfirm_required")
-        proposal = body["proposal"]
-    elif op in {"release", "rollback"}:
+        return Target(body["proposal"], receipt=receipt)
+    if op in {"release", "rollback"}:
         final = Finalize.model_validate(data)
-        if final.reference != catalog or final.previous != previous:
+        if final.reference != ctx.catalog or final.previous != ctx.previous:
             return stop("revision_conflict")
-        proposal = final.proposal
-    else:
-        proposal = Review.model_validate(data).proposal
-    row = db.execute(
+        return Target(final.proposal, final=final)
+    return Target(Review.model_validate(data).proposal)
+
+
+def release_block(ctx: Context, current: Snapshot, proposal: str) -> Response | None:
+    last = ctx.db.execute(
+        """SELECT snapshot FROM releases WHERE proposal=?
+         ORDER BY rowid DESC LIMIT 1""",
+        (proposal,),
+    ).fetchone()
+    if last:
+        check = assess(Snapshot.model_validate_json(last["snapshot"]), current, ctx.now)
+        if check["decision"] != "allow":
+            return check
+    if ctx.head and ctx.head["previous"]:
+        earlier = ctx.db.execute(
+            "SELECT proposal,snapshot FROM releases WHERE reference=?", (ctx.head["previous"],)
+        ).fetchone()
+        if (
+            earlier["proposal"] == proposal
+            and Snapshot.model_validate_json(earlier["snapshot"]).build == current.build
+            and ctx.head["proposal"] != proposal
+        ):
+            return stop("use_rollback", proposal)
+    return None
+
+
+def rollback_block(ctx: Context, current: Snapshot, proposal: str) -> Response | None:
+    target_row = ctx.db.execute(
+        "SELECT * FROM releases WHERE tenant=? AND audience=? AND reference=?",
+        (*ctx.scope, ctx.head["previous"] if ctx.head else None),
+    ).fetchone()
+    if not target_row or target_row["proposal"] != proposal:
+        return stop("rollback_target_mismatch", proposal)
+    prior = Snapshot.model_validate_json(target_row["snapshot"])
+    if prior.build != current.build or not active(
+        ctx.db, ctx.scope, json.loads(target_row["receipt"])["body"]["collector"]
+    ):
+        return stop("rollback_evidence", proposal)
+    check = assess(prior, current, ctx.now)
+    if check["decision"] != "allow":
+        return check
+    return None
+
+
+def record(
+    ctx: Context,
+    op: str,
+    current: Snapshot,
+    target: Target,
+    row: sqlite3.Row,
+    report: Response,
+) -> Response:
+    """Sign the release or rollback receipt and move the head to it."""
+    assert ctx.inventory is not None and target.final is not None  # nosec B101
+    until = min(ctx.now + 60, current.captured + MAX_AGE, report["first_expiry"] or ctx.now + 60)
+    signed = sign(
+        Record(
+            schema_version="1",
+            tenant=ctx.scope[0],
+            cluster=ctx.scope[1],
+            generation=ctx.generation,
+            action="release" if op == "release" else "rollback",
+            proposal=target.proposal,
+            operator=ctx.actor,
+            reviewer=row["reviewer"],
+            requester=row["requester"],
+            collector=ctx.inventory["collector"],
+            previous=ctx.previous,
+            build=current.build,
+            inventory=target.final.reference,
+            report=sha(canonical(report)),
+            issued=ctx.now,
+            until=until,
+        ),
+        ctx.key,
+    )
+    identifier = sha(canonical(signed))
+    ctx.db.execute(
+        "INSERT INTO releases VALUES(?,?,?,?,?,?,?)",
+        (
+            identifier,
+            *ctx.scope,
+            target.proposal,
+            ctx.inventory["snapshot"],
+            canonical(signed),
+            ctx.previous,
+        ),
+    )
+    ctx.db.execute("INSERT OR REPLACE INTO heads VALUES(?,?,?)", (*ctx.scope, identifier))
+    return {
+        "decision": "released" if op == "release" else "rolled_back",
+        "reference": identifier,
+        "receipt": signed,
+        "report": report,
+    }
+
+
+def decide(ctx: Context, op: str, current: Snapshot, data: Response) -> Response:
+    """Operations on an existing proposal. Policy is re-assessed every time."""
+    target = locate(ctx, op, data)
+    if not isinstance(target, Target):
+        return target
+    proposal = target.proposal
+    row = ctx.db.execute(
         "SELECT * FROM proposals WHERE tenant=? AND audience=? AND id=? AND withdrawn=0",
-        (*scope, proposal),
+        (*ctx.scope, proposal),
     ).fetchone()
     if not row or not active(
-        db, scope, row["requester"], row["collector"], row["reviewer"] or actor
+        ctx.db, ctx.scope, row["requester"], row["collector"], row["reviewer"] or ctx.actor
     ):
         return stop("inactive_approval", proposal)
     approved = Snapshot.model_validate_json(row["baseline"])
-    report = assess(approved, current, now)
+    report = assess(approved, current, ctx.now)
     if op == "review":
         return {
             "decision": "review",
@@ -177,91 +311,58 @@ def dispatch(
             "reviewer": row["reviewer"],
             "approved_scope": approved.model_dump(),
             "candidate": current.model_dump(),
-            "previous": previous,
+            "previous": ctx.previous,
         }
     if report["decision"] != "allow":
         return report
     if op == "approve":
-        if row["reviewer"] or approved.fingerprint() != catalog:
+        if row["reviewer"] or approved.fingerprint() != ctx.catalog:
             return stop("review_changed", proposal)
-        db.execute("UPDATE proposals SET reviewer=? WHERE id=?", (actor, proposal))
+        ctx.db.execute("UPDATE proposals SET reviewer=? WHERE id=?", (ctx.actor, proposal))
         return {"decision": "approved", "reference": proposal}
     if not row["reviewer"]:
         return stop("review_required", proposal)
-    if op == "confirm" and receipt is not None:
-        if receipt["body"]["report"] != sha(canonical(report)):
+    if op == "confirm" and target.receipt is not None:
+        if target.receipt["body"]["report"] != sha(canonical(report)):
             return stop("decision_changed", proposal)
-        return {"decision": "ok", "reference": previous, "receipt": receipt}
-    if final is None or op not in {"release", "rollback"}:
+        return {"decision": "ok", "reference": ctx.previous, "receipt": target.receipt}
+    if target.final is None or op not in {"release", "rollback"}:
         return {"decision": "refused"}
-    if head and current.version <= Snapshot.model_validate_json(head["snapshot"]).version:
+    if ctx.head and current.version <= Snapshot.model_validate_json(ctx.head["snapshot"]).version:
         return stop("already_released", proposal)
-    if op == "release":
-        last = db.execute(
-            """SELECT snapshot FROM releases WHERE proposal=?
-             ORDER BY rowid DESC LIMIT 1""",
-            (proposal,),
-        ).fetchone()
-        if last:
-            check = assess(Snapshot.model_validate_json(last["snapshot"]), current, now)
-            if check["decision"] != "allow":
-                return check
-        if head and head["previous"]:
-            earlier = db.execute(
-                "SELECT proposal,snapshot FROM releases WHERE reference=?", (head["previous"],)
-            ).fetchone()
-            if (
-                earlier["proposal"] == proposal
-                and Snapshot.model_validate_json(earlier["snapshot"]).build == current.build
-                and head["proposal"] != proposal
-            ):
-                return stop("use_rollback", proposal)
-    if op == "rollback":
-        target_row = db.execute(
-            "SELECT * FROM releases WHERE tenant=? AND audience=? AND reference=?",
-            (*scope, head["previous"] if head else None),
-        ).fetchone()
-        if not target_row or target_row["proposal"] != proposal:
-            return stop("rollback_target_mismatch", proposal)
-        prior = Snapshot.model_validate_json(target_row["snapshot"])
-        if prior.build != current.build or not active(
-            db, scope, json.loads(target_row["receipt"])["body"]["collector"]
-        ):
-            return stop("rollback_evidence", proposal)
-        check = assess(prior, current, now)
-        if check["decision"] != "allow":
-            return check
-    until = min(now + 60, current.captured + MAX_AGE, report["first_expiry"] or now + 60)
-    signed = sign(
-        Record(
-            schema_version="1",
-            tenant=scope[0],
-            cluster=scope[1],
-            generation=generation,
-            action="release" if op == "release" else "rollback",
-            proposal=proposal,
-            operator=actor,
-            reviewer=row["reviewer"],
-            requester=row["requester"],
-            collector=inventory["collector"],
-            previous=previous,
-            build=current.build,
-            inventory=final.reference,
-            report=sha(canonical(report)),
-            issued=now,
-            until=until,
-        ),
-        key,
-    )
-    identifier = sha(canonical(signed))
-    db.execute(
-        "INSERT INTO releases VALUES(?,?,?,?,?,?,?)",
-        (identifier, *scope, proposal, inventory["snapshot"], canonical(signed), previous),
-    )
-    db.execute("INSERT OR REPLACE INTO heads VALUES(?,?,?)", (*scope, identifier))
-    return {
-        "decision": "released" if op == "release" else "rolled_back",
-        "reference": identifier,
-        "receipt": signed,
-        "report": report,
-    }
+    check = release_block if op == "release" else rollback_block
+    blocked = check(ctx, current, proposal)
+    if blocked is not None:
+        return blocked
+    return record(ctx, op, current, target, row, report)
+
+
+def dispatch(
+    db: sqlite3.Connection,
+    user: sqlite3.Row,
+    op: str,
+    data: Response,
+    now: int,
+    key: Ed25519PrivateKey,
+    generation: str,
+) -> Response:
+    if op not in {"status", "review"} and PERMISSIONS.get(op) != user["role"]:
+        return {"decision": "refused"}
+    ctx = load(db, user, now, key, generation)
+    current = Snapshot.model_validate_json(ctx.inventory["snapshot"]) if ctx.inventory else None
+    if op == "status":
+        return status(ctx, current, data)
+    if op == "register":
+        return register(ctx, current, data)
+    if op == "withdraw":
+        return withdraw(ctx, data)
+    if (
+        current is None
+        or ctx.inventory is None
+        or not fresh(current, now)
+        or not active(db, ctx.scope, ctx.inventory["collector"])
+    ):
+        return stop("fresh_inventory_required")
+    if op == "propose":
+        return propose(ctx, current, data)
+    return decide(ctx, op, current, data)

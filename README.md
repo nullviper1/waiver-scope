@@ -1,10 +1,16 @@
 # Waiver Scope
 
+[![CI](https://github.com/nullviper1/waiver-scope/actions/workflows/ci.yml/badge.svg)](https://github.com/nullviper1/waiver-scope/actions/workflows/ci.yml)
+
 **Which workloads will inherit this exception if we ship?**
 
 A Kubernetes release can change who is exempt from a policy without changing a single ticket. Waiver Scope checks each ticket against the proposed workloads and shows which exemptions would survive retirement through another ticket. It runs on a private runner, with no cluster credentials.
 
 [Run a five-minute review](#try-it) · [Sample decision](reports/example.json) · [Benchmark](docs/benchmark.md) · [Operator guide](docs/operations.md) · [Upgrade guide](docs/maintenance.md)
+
+![waiver-scope blocking a release where ticket EX-17 moved from the ledger deployment to the settlement deployment](docs/demo.png)
+
+*Drawn from the real output of the second command under Try it.*
 
 ## A release that looks unchanged
 
