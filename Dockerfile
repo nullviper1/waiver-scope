@@ -1,4 +1,4 @@
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS build
 WORKDIR /build
 COPY requirements.txt .
 RUN python -m pip wheel --wheel-dir=/wheels --only-binary=:all: --require-hashes -r requirements.txt
@@ -6,7 +6,7 @@ COPY pyproject.toml README.md LICENSE ./
 COPY waivers/ ./waivers/
 RUN python -m pip wheel --no-deps --wheel-dir=/wheels .
 
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 APP_DB=/state/app.db
 RUN --mount=type=bind,from=build,source=/wheels,target=/wheels python -m pip install --no-index --no-cache-dir --find-links=/wheels "waiver-scope==1.0.1" && mkdir /state && chown 10001:10001 /state && chmod 700 /state
 WORKDIR /srv
